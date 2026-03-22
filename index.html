@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>N.S Chats</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app-root">
+      <!-- Splash / Login Screen -->
+      <section id="splash-screen" class="screen visible">
+        <div class="splash-bg" id="splash-background"></div>
+        <div class="splash-content card">
+          <header class="splash-header">
+            <div class="logo-circle">N</div>
+            <div class="splash-title-group">
+              <h1 class="app-title">N.S Chats</h1>
+              <p class="app-subtitle">Simple. Stylish. Connected.</p>
+            </div>
+            <button
+              id="open-admin-btn"
+              class="admin-badge top-right"
+              type="button"
+              aria-label="Admin login"
+              title="Admin"
+            >
+              A
+            </button>
+          </header>
+
+          <div class="divider"></div>
+
+          <div class="login-panel">
+            <h2 class="panel-title">Sign in</h2>
+            <p class="panel-description">
+              Enter your username and password (created by the admin).
+            </p>
+
+            <label class="field-label" for="login-username">Username</label>
+            <input
+              id="login-username"
+              type="text"
+              class="field-input"
+              placeholder="e.g. nora01"
+              autocomplete="username"
+            />
+
+            <label class="field-label" for="login-password">Password</label>
+            <div class="password-field">
+              <input
+                id="login-password"
+                type="password"
+                class="field-input"
+                placeholder="••••••••"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-target="login-password"
+              >
+                Show
+              </button>
+            </div>
+
+            <button id="login-btn" class="primary-button full-width">
+              Log in
+            </button>
+
+            <p id="login-error" class="error-text"></p>
+          </div>
+        </div>
+
+        <!-- Admin Login Modal -->
+        <div id="admin-login-modal" class="modal hidden">
+          <div class="modal-backdrop"></div>
+          <div class="modal-content card">
+            <header class="modal-header">
+              <h2>Admin login</h2>
+              <button id="close-admin-login-btn" class="icon-button" type="button">
+                ✕
+              </button>
+            </header>
+
+            <form id="admin-login-form" class="form-vertical">
+              <div>
+                <label class="field-label" for="admin-login-username"
+                  >Admin username</label
+                >
+                <input
+                  id="admin-login-username"
+                  type="text"
+                  class="field-input"
+                  autocomplete="username"
+                  placeholder="admin"
+                  required
+                />
+              </div>
+              <div>
+                <label class="field-label" for="admin-login-password"
+                  >Admin password</label
+                >
+                <div class="password-field">
+                  <input
+                    id="admin-login-password"
+                    type="password"
+                    class="field-input"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    data-target="admin-login-password"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+              <button class="primary-button full-width" type="submit">
+                Enter admin portal
+              </button>
+              <p id="admin-login-error" class="error-text"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Screen -->
+      <section id="admin-screen" class="screen">
+        <header class="top-bar">
+          <div class="top-bar-left">
+            <div class="logo-mini">N</div>
+            <span class="top-bar-title">Admin · N.S Chats</span>
+          </div>
+          <div class="top-bar-right">
+            <button id="admin-back-btn" class="ghost-button">Back</button>
+          </div>
+        </header>
+
+        <main class="admin-layout">
+          <section class="admin-card">
+            <h2>Manage users</h2>
+            <form id="add-user-form" class="form-grid">
+              <div>
+                <label class="field-label" for="new-display-name"
+                  >Display name</label
+                >
+                <input
+                  id="new-display-name"
+                  type="text"
+                  class="field-input"
+                  placeholder="e.g. Nora"
+                  required
+                />
+              </div>
+              <div>
+                <label class="field-label" for="new-username"
+                  >Username (login)</label
+                >
+                <input
+                  id="new-username"
+                  type="text"
+                  class="field-input"
+                  placeholder="e.g. nora01"
+                  required
+                />
+              </div>
+              <div>
+                <label class="field-label" for="new-password">Password</label>
+                <div class="password-field">
+                  <input
+                    id="new-password"
+                    type="password"
+                    class="field-input"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    data-target="new-password"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+              <button class="primary-button" type="submit">Add user</button>
+            </form>
+            <p id="add-user-error" class="error-text"></p>
+
+            <h3 class="section-heading">Current users</h3>
+            <ul id="user-list" class="simple-list"></ul>
+            <button id="save-users-btn" class="secondary-button full-width" type="button">
+              Save changes
+            </button>
+            <p id="save-users-status" class="helper-text"></p>
+          </section>
+
+          <section class="admin-card">
+            <h2>Background & theme</h2>
+            <div class="form-vertical">
+              <div>
+                <label class="field-label" for="bg-color-input"
+                  >Background color</label
+                >
+                <input
+                  id="bg-color-input"
+                  type="color"
+                  class="field-input"
+                  value="#171c28"
+                />
+              </div>
+              <div>
+                <label class="field-label" for="bg-image-input"
+                  >Background image URL (optional)</label
+                >
+                <input
+                  id="bg-image-input"
+                  type="url"
+                  class="field-input"
+                  placeholder="https://example.com/image.jpg"
+                />
+              </div>
+              <div>
+                <label class="field-label" for="bg-image-file"
+                  >Upload image (from device)</label
+                >
+                <input
+                  id="bg-image-file"
+                  type="file"
+                  class="field-input"
+                  accept="image/*"
+                />
+                <div class="row-gap">
+                  <button
+                    id="remove-bg-image-btn"
+                    class="ghost-button"
+                    type="button"
+                  >
+                    Remove image
+                  </button>
+                </div>
+              </div>
+              <button id="apply-theme-btn" class="secondary-button">
+                Apply theme
+              </button>
+            </div>
+          </section>
+
+          <section class="admin-card">
+            <h2>Admin credentials</h2>
+            <form id="admin-credentials-form" class="form-vertical">
+              <div>
+                <label class="field-label" for="admin-display-name"
+                  >Admin display name</label
+                >
+                <input id="admin-display-name" type="text" class="field-input" />
+              </div>
+              <div>
+                <label class="field-label" for="admin-username-new"
+                  >Admin username</label
+                >
+                <input
+                  id="admin-username-new"
+                  type="text"
+                  class="field-input"
+                  autocomplete="username"
+                />
+              </div>
+              <div>
+                <label class="field-label" for="admin-password-current"
+                  >Current password</label
+                >
+                <div class="password-field">
+                  <input
+                    id="admin-password-current"
+                    type="password"
+                    class="field-input"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    data-target="admin-password-current"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="admin-password-new"
+                  >New password (optional)</label
+                >
+                <div class="password-field">
+                  <input
+                    id="admin-password-new"
+                    type="password"
+                    class="field-input"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    data-target="admin-password-new"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+              <button class="primary-button" type="submit">
+                Update admin credentials
+              </button>
+              <p id="admin-credentials-error" class="error-text"></p>
+            </form>
+          </section>
+        </main>
+      </section>
+
+      <!-- Chat Screen -->
+      <section id="chat-screen" class="screen">
+        <header class="top-bar">
+          <div class="top-bar-left">
+            <button
+              id="mobile-back-btn"
+              class="ghost-button mobile-back-btn"
+              type="button"
+            >
+              Back
+            </button>
+            <div class="logo-mini">N</div>
+            <span class="top-bar-title">N.S Chats</span>
+          </div>
+          <div class="top-bar-right">
+            <button
+              id="open-profile-btn"
+              class="profile-avatar-button"
+              type="button"
+              title="Profile"
+              aria-label="Open profile"
+            >
+              <span id="profile-avatar-initial"></span>
+            </button>
+            <span id="current-user-label" class="current-user-label"></span>
+            <button id="open-group-modal-btn" class="ghost-button">
+              New group
+            </button>
+            <button id="logout-btn" class="ghost-button">Logout</button>
+          </div>
+        </header>
+
+        <main class="chat-layout">
+          <aside class="chat-sidebar">
+            <h3 class="section-heading">Conversations</h3>
+            <div id="conversation-strip" class="conversation-strip"></div>
+            <h3 class="section-heading messages-heading">Messages</h3>
+            <div id="conversation-list" class="conversation-list"></div>
+          </aside>
+
+          <section class="chat-main">
+            <div id="chat-background" class="chat-bg-layer"></div>
+            <div class="chat-content card">
+              <header class="chat-header">
+                <div>
+                  <h2 id="active-conversation-name" class="chat-title">
+                    Select a chat
+                  </h2>
+                  <p id="active-conversation-sub" class="chat-subtitle">
+                    Choose a person or group to start messaging.
+                  </p>
+                </div>
+              </header>
+
+              <div id="messages-container" class="messages-container"></div>
+              <p id="typing-indicator" class="typing-indicator"></p>
+
+              <form id="message-form" class="message-form">
+                <div class="message-left">
+                  <button
+                    id="emoji-toggle-btn"
+                    type="button"
+                    class="ghost-button emoji-toggle-btn"
+                    title="Add emoji"
+                  >
+                    🙂
+                  </button>
+                  <div id="emoji-picker" class="emoji-picker hidden">
+                    <button type="button" class="emoji-option">😊</button>
+                    <button type="button" class="emoji-option">😂</button>
+                    <button type="button" class="emoji-option">👍</button>
+                    <button type="button" class="emoji-option">❤️</button>
+                    <button type="button" class="emoji-option">🔥</button>
+                  </div>
+                </div>
+                <input
+                  id="message-input"
+                  type="text"
+                  class="field-input"
+                  placeholder="Type a message..."
+                  autocomplete="off"
+                />
+                <button type="submit" class="primary-button">Send</button>
+              </form>
+            </div>
+          </section>
+        </main>
+
+        <!-- Profile Modal -->
+        <div id="profile-modal" class="modal hidden">
+          <div class="modal-backdrop"></div>
+          <div class="modal-content card">
+            <header class="modal-header">
+              <h2>Your profile</h2>
+              <button
+                id="close-profile-btn"
+                class="icon-button"
+                type="button"
+                aria-label="Close profile"
+              >
+                ✕
+              </button>
+            </header>
+            <form id="profile-form" class="form-vertical">
+              <div class="profile-preview-row">
+                <div id="profile-avatar-preview" class="profile-avatar-preview"></div>
+                <div class="profile-preview-text">
+                  <p class="panel-description">
+                    Upload a photo to personalize your chats. Your profile pic will appear
+                    in the circular chat list.
+                  </p>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="profile-status-input"
+                  >Status message</label
+                >
+                <input
+                  id="profile-status-input"
+                  type="text"
+                  class="field-input"
+                  placeholder="e.g. Available, Busy, At work"
+                  maxlength="80"
+                />
+              </div>
+              <div>
+                <label class="field-label" for="profile-image-input"
+                  >Profile pic</label
+                >
+                <input
+                  id="profile-image-input"
+                  type="file"
+                  class="field-input"
+                  accept="image/*"
+                />
+              </div>
+              <div class="row-gap">
+                <button class="secondary-button" type="submit">
+                  Save profile
+                </button>
+                <button
+                  id="remove-profile-image-btn"
+                  class="ghost-button"
+                  type="button"
+                >
+                  Remove photo
+                </button>
+              </div>
+              <p id="profile-error" class="error-text"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Group Creation Modal -->
+        <div id="group-modal" class="modal hidden">
+          <div class="modal-backdrop"></div>
+          <div class="modal-content card">
+            <header class="modal-header">
+              <h2>Create group chat</h2>
+              <button id="close-group-modal-btn" class="icon-button">✕</button>
+            </header>
+            <form id="create-group-form" class="form-grid">
+              <div>
+                <label class="field-label" for="group-name-input"
+                  >Group name</label
+                >
+                <input
+                  id="group-name-input"
+                  type="text"
+                  class="field-input"
+                  placeholder="e.g. Weekend Plans"
+                  required
+                />
+              </div>
+              <div>
+                <p class="field-label">Group picture</p>
+                <div class="profile-preview-row">
+                  <div
+                    id="group-avatar-preview"
+                    class="profile-avatar-preview"
+                  ></div>
+                  <div class="profile-preview-text">
+                    <p class="panel-description">
+                      Optional: upload an image that will appear as the group’s
+                      round icon.
+                    </p>
+                  </div>
+                </div>
+                <input
+                  id="group-image-input"
+                  type="file"
+                  class="field-input"
+                  accept="image/*"
+                />
+              </div>
+              <div>
+                <p class="field-label">Members</p>
+                <div id="group-members-list" class="simple-list selectable">
+                  <!-- checkboxes injected here -->
+                </div>
+              </div>
+              <button class="primary-button" type="submit">
+                Create group
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reset user password Modal -->
+      <div id="reset-password-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content card">
+          <header class="modal-header">
+            <h2>Reset user password</h2>
+            <button
+              id="close-reset-password-btn"
+              class="icon-button"
+              type="button"
+            >
+              ✕
+            </button>
+          </header>
+          <form id="reset-password-form" class="form-vertical">
+            <p id="reset-user-label" class="panel-description"></p>
+            <div>
+              <label class="field-label" for="reset-user-password"
+                >New password</label
+              >
+              <div class="password-field">
+                <input
+                  id="reset-user-password"
+                  type="password"
+                  class="field-input"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-target="reset-user-password"
+                >
+                  Show
+                </button>
+              </div>
+            </div>
+            <button class="primary-button" type="submit">
+              Save new password
+            </button>
+            <p id="reset-password-error" class="error-text"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
